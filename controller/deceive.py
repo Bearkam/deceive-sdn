@@ -32,6 +32,11 @@ class Deceive(L3Switch):
     @set_ev_cls(ofp_event.EventOFPStateChange, [MAIN_DISPATCHER, DEAD_DISPATCHER])
     def _state(self, ev):
         if ev.state == MAIN_DISPATCHER:
+            if not self.dps:                            # switch pertama sesi Mininet baru: reset status
+                self.flagged.clear()                    # (FLAG_HOLD 600 s bila tidak, sesi berikutnya
+                self.decoy_hits.clear()                 # mewarisi FLAG sesi sebelumnya dan mengacaukan
+                self.scan.ev.clear()                    # waktu deteksi pada Tahap 9)
+                self.bfa.ev.clear()
             self.dps[ev.datapath.id] = ev.datapath
         else:
             self.dps.pop(ev.datapath.id, None)
