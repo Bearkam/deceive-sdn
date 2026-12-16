@@ -1,0 +1,11 @@
+loading app deceive.py
+loading app ryu.controller.ofp_handler
+instantiating app deceive.py of Deceive
+instantiating app ryu.controller.ofp_handler of OFPHandler
+ARP src=10.0.0.1 tgt=10.0.0.18 t=1797248478.989
+ARP src=10.0.0.10 tgt=10.0.0.18 t=1797248479.074
+ARP src=10.0.0.1 tgt=10.0.0.150 t=1797248479.164
+FLAG src=10.0.0.1 alasan=decoy-ip t=1797248479.169
+ARP src=10.0.0.18 tgt=10.0.0.10 t=1797248484.393
+ARP src=10.0.0.18 tgt=10.0.0.1 t=1797248484.394
+REDIRECT src=10.0.0.1 dst=10.0.0.18 dport=80 t=1797248486.196
