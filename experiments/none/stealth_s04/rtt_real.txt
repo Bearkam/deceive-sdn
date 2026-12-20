@@ -1,0 +1,35 @@
+PING 10.0.0.18 (10.0.0.18) 56(84) bytes of data.
+64 bytes from 10.0.0.18: icmp_seq=1 ttl=64 time=11.8 ms
+64 bytes from 10.0.0.18: icmp_seq=2 ttl=64 time=0.061 ms
+64 bytes from 10.0.0.18: icmp_seq=3 ttl=64 time=0.074 ms
+64 bytes from 10.0.0.18: icmp_seq=4 ttl=64 time=0.087 ms
+64 bytes from 10.0.0.18: icmp_seq=5 ttl=64 time=58.2 ms
+64 bytes from 10.0.0.18: icmp_seq=6 ttl=64 time=97.3 ms
+64 bytes from 10.0.0.18: icmp_seq=7 ttl=64 time=77.8 ms
+64 bytes from 10.0.0.18: icmp_seq=8 ttl=64 time=119 ms
+64 bytes from 10.0.0.18: icmp_seq=9 ttl=64 time=106 ms
+64 bytes from 10.0.0.18: icmp_seq=10 ttl=64 time=122 ms
+64 bytes from 10.0.0.18: icmp_seq=11 ttl=64 time=87.7 ms
+64 bytes from 10.0.0.18: icmp_seq=12 ttl=64 time=110 ms
+64 bytes from 10.0.0.18: icmp_seq=13 ttl=64 time=68.0 ms
+64 bytes from 10.0.0.18: icmp_seq=14 ttl=64 time=0.074 ms
+64 bytes from 10.0.0.18: icmp_seq=15 ttl=64 time=0.070 ms
+64 bytes from 10.0.0.18: icmp_seq=16 ttl=64 time=0.109 ms
+64 bytes from 10.0.0.18: icmp_seq=17 ttl=64 time=0.077 ms
+64 bytes from 10.0.0.18: icmp_seq=18 ttl=64 time=0.038 ms
+64 bytes from 10.0.0.18: icmp_seq=19 ttl=64 time=0.070 ms
+64 bytes from 10.0.0.18: icmp_seq=20 ttl=64 time=0.296 ms
+64 bytes from 10.0.0.18: icmp_seq=21 ttl=64 time=0.076 ms
+64 bytes from 10.0.0.18: icmp_seq=22 ttl=64 time=0.105 ms
+64 bytes from 10.0.0.18: icmp_seq=23 ttl=64 time=14.8 ms
+64 bytes from 10.0.0.18: icmp_seq=24 ttl=64 time=22.4 ms
+64 bytes from 10.0.0.18: icmp_seq=25 ttl=64 time=17.0 ms
+64 bytes from 10.0.0.18: icmp_seq=26 ttl=64 time=11.4 ms
+64 bytes from 10.0.0.18: icmp_seq=27 ttl=64 time=15.4 ms
+64 bytes from 10.0.0.18: icmp_seq=28 ttl=64 time=18.4 ms
+64 bytes from 10.0.0.18: icmp_seq=29 ttl=64 time=12.3 ms
+64 bytes from 10.0.0.18: icmp_seq=30 ttl=64 time=28.3 ms
+
+--- 10.0.0.18 ping statistics ---
+30 packets transmitted, 30 received, 0% packet loss, time 5952ms
+rtt min/avg/max/mdev = 0.038/33.312/122.264/42.117 ms
