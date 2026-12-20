@@ -11,6 +11,7 @@ MODE = os.environ.get('MODE', 'full')
 DECOYS = MODE in ('decoy', 'full')                     # decoy aktif
 REDIRECT = MODE in ('redirect_only', 'full')           # penyerang tertandai dialihkan
 N_DECOY = int(os.environ.get('N_DECOY', 100))
+BFA_MAX = int(os.environ.get('BFA_MAX', 40))
 DELAY_MED = float(os.environ.get('DECOY_DELAY_MS', 0)) / 1000.0
 DELAY_SIGMA = float(os.environ.get('DECOY_DELAY_SIGMA', 0.9))
 TRAP_LOG = os.environ.get('TRAP_LOG', '0') == '1'
@@ -31,7 +32,7 @@ class Deceive(L3Switch):
         super().__init__(*args, **kwargs)
         self.dps, self.flagged, self.decoy_hits = {}, {}, {}
         self.scan = ScanDetector(window=10, max_targets=20, max_misses=10)
-        self.bfa = ScanDetector(window=20, max_targets=40, max_misses=10 ** 9)
+        self.bfa = ScanDetector(window=20, max_targets=BFA_MAX, max_misses=10 ** 9)
 
     @set_ev_cls(ofp_event.EventOFPStateChange, [MAIN_DISPATCHER, DEAD_DISPATCHER])
     def _state(self, ev):
