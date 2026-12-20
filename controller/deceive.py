@@ -1,5 +1,6 @@
-import os, time
+import math, os, random, time
 from ryu.controller import ofp_event
+from ryu.lib import hub
 from ryu.controller.handler import MAIN_DISPATCHER, DEAD_DISPATCHER, set_ev_cls
 from ryu.lib.packet import packet, ethernet, arp, ipv4, icmp, tcp, udp, ether_types
 from l3_switch import L3Switch
@@ -10,6 +11,9 @@ MODE = os.environ.get('MODE', 'full')
 DECOYS = MODE in ('decoy', 'full')                     # decoy aktif
 REDIRECT = MODE in ('redirect_only', 'full')           # penyerang tertandai dialihkan
 N_DECOY = int(os.environ.get('N_DECOY', 100))
+DELAY_MED = float(os.environ.get('DECOY_DELAY_MS', 0)) / 1000.0
+DELAY_SIGMA = float(os.environ.get('DECOY_DELAY_SIGMA', 0.9))
+TRAP_LOG = os.environ.get('TRAP_LOG', '0') == '1'
 DECOY_IPS = {f'10.0.0.{100 + i}' for i in range(N_DECOY)}
 REAL = {f'10.0.0.{n}' for n in range(1, EDGES * HPE + 1)}
 HP, FLAG_HOLD, TRAP_PORTS = 17, 600, {21, 22, 23}       # h17 = honeypot
@@ -87,15 +91,19 @@ class Deceive(L3Switch):
             self.send_raw(dp, port, ethernet.ethernet(ethertype=ether_types.ETH_TYPE_ARP,
                                                       dst=a.src_mac, src=mac_of(tgt)),
                           arp.arp(opcode=arp.ARP_REPLY, src_mac=mac_of(tgt), src_ip=tgt,
-                                  dst_mac=a.src_mac, dst_ip=src))
+                                  dst_mac=a.src_mac, dst_ip=src),
+                          delay=self.decoy_delay() if is_decoy else 0.0)
             return True
         return False                                    # ARP biasa: dibanjirkan oleh L3Switch
 
     # ---------- IP ----------
     def on_ip(self, dp, port, msg, pkt, ip):
         t, u = pkt.get_protocol(tcp.tcp), pkt.get_protocol(udp.udp)
-        if t and t.dst_port in TRAP_PORTS and self.bfa.observe(ip.src, (ip.dst, t.src_port)):
-            self.flag(ip.src, 'bruteforce')
+        if t and t.dst_port in TRAP_PORTS:
+            if TRAP_LOG:
+                self.logger.info('TRAP src=%s dst=%s sport=%d t=%.3f', ip.src, ip.dst, t.src_port, time.time())
+            if self.bfa.observe(ip.src, (ip.dst, t.src_port)):
+                self.flag(ip.src, 'bruteforce')
         to_decoy = DECOYS and ip.dst in DECOY_IPS
         if to_decoy:
             self.flag(ip.src, 'decoy-ip')
@@ -109,7 +117,8 @@ class Deceive(L3Switch):
                                                           dst=eth.src, src=eth.dst),
                               ipv4.ipv4(dst=ip.src, src=ip.dst, proto=1, ttl=64),
                               icmp.icmp(type_=icmp.ICMP_ECHO_REPLY, code=icmp.ICMP_ECHO_REPLY_CODE,
-                                        csum=0, data=ic.data))
+                                        csum=0, data=ic.data),
+                              delay=self.decoy_delay() if to_decoy else 0.0)
         elif t or u:
             self.redirect(dp, port, msg, ip, t, u)
         return True                                     # protokol lain dibuang diam-diam
@@ -138,11 +147,24 @@ class Deceive(L3Switch):
         self.logger.info('REDIRECT src=%s dst=%s dport=%d t=%.3f', ip.src, orig, l4.dst_port,
                          time.time())
 
-    def send_raw(self, dp, port, *protocols):
+    def decoy_delay(self):
+        if DELAY_MED <= 0:
+            return 0.0
+        return max(0.0, random.lognormvariate(math.log(DELAY_MED), DELAY_SIGMA) - 0.002)
+
+    def later(self, delay, dp, msg):
+        hub.sleep(delay)
+        dp.send_msg(msg)
+
+    def send_raw(self, dp, port, *protocols, delay=0.0):
         r = packet.Packet()
         for proto in protocols:
             r.add_protocol(proto)
         r.serialize()
         p, o = dp.ofproto_parser, dp.ofproto
-        dp.send_msg(p.OFPPacketOut(datapath=dp, buffer_id=o.OFP_NO_BUFFER, in_port=o.OFPP_CONTROLLER,
-                                   actions=[p.OFPActionOutput(port)], data=r.data))
+        msg = p.OFPPacketOut(datapath=dp, buffer_id=o.OFP_NO_BUFFER, in_port=o.OFPP_CONTROLLER,
+                             actions=[p.OFPActionOutput(port)], data=r.data)
+        if delay > 0:
+            hub.spawn(self.later, delay, dp, msg)
+        else:
+            dp.send_msg(msg)

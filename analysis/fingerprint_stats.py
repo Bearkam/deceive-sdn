@@ -40,7 +40,8 @@ def best_threshold(real, decoy):
     return best
 
 
-none, full = per_session('none'), per_session('full_d100')
+none = per_session(sys.argv[1] if len(sys.argv) > 1 else 'none')
+full = per_session(sys.argv[2] if len(sys.argv) > 2 else 'full_d100')
 print(f'sesi: none={len(none)}, full_d100={len(full)}')
 dn, df = [r['delta'] for r in none], [r['delta'] for r in full]
 print(f'selisih waktu koneksi (sesudah - sebelum), median per sesi (ms): none={statistics.median(dn):.2f}  full={statistics.median(df):.2f}')
