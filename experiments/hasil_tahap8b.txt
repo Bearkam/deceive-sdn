@@ -1,0 +1,97 @@
+=== mulai: จ. 21 ธ.ค. 2569 06:21:09 +07 ===
+
+=== [1] patch ambang brute-force (BFA_MAX, bawaan tetap 40) ===
+patch diterapkan: 2 perubahan
+deceive.py: kompilasi OK
+
+=== [2] sebaran RTT decoy vs host nyata, sebelum dan sesudah mitigasi ===
+== full_d100: host nyata n=300, decoy n=300
+   Kolmogorov-Smirnov: D=0.767, p=5.531e-87
+   peluang RTT decoy > RTT host nyata = 0.214 (0,5 = tak terbedakan)
+   penebak satu ambang (dua arah): akurasi seimbang = 0.883, ambang = 7.55 ms, aturan: RTT < ambang = decoy
+== full_d100_delay: host nyata n=300, decoy n=300
+   Kolmogorov-Smirnov: D=0.227, p=3.631e-07
+   peluang RTT decoy > RTT host nyata = 0.587 (0,5 = tak terbedakan)
+   penebak satu ambang (dua arah): akurasi seimbang = 0.613, ambang = 2.40 ms, aturan: RTT >= ambang = decoy
+
+=== [3] mengapa log server (47) beda dari yang dilihat kontroler (32)? ===
+pasangan cocok: 288 | selisih waktu (server - kontroler), detik: min=-1.0 median=-0.5 p90=-0.1 maks=0.1
+
+=== [4] sesi dengan ambang brute-force 25 (BFA_MAX=25), mode full, 100 decoy ===
+--- sesi: full_d100_bfa25 / bfa_fast / seed 1 (06:21:15) ---
+Terminated
+--- sesi: full_d100_bfa25 / bfa_fast / seed 2 (06:25:10) ---
+Terminated
+--- sesi: full_d100_bfa25 / bfa_fast / seed 3 (06:29:05) ---
+Terminated
+--- sesi: full_d100_bfa25 / bfa / seed 1 (06:33:01) ---
+Terminated
+--- sesi: full_d100_bfa25 / none / seed 1 (06:38:26) ---
+Terminated
+
+=== [5] hasil sesi BFA_MAX=25 ===
+--- bfa_fast_s01 ---
+FLAG src=10.0.0.7 alasan=bruteforce t=1797808917.582
+   10.0.0.7     koneksi ke port 21/22/23 =  335, maks port unik per 20 detik = 41
+   10.0.0.12    koneksi ke port 21/22/23 =  203, maks port unik per 20 detik = 19
+   10.0.0.5     koneksi ke port 21/22/23 =  117, maks port unik per 20 detik = 11
+--- bfa_fast_s02 ---
+FLAG src=10.0.0.7 alasan=bruteforce t=1797809152.510
+   10.0.0.7     koneksi ke port 21/22/23 =  331, maks port unik per 20 detik = 40
+--- bfa_fast_s03 ---
+FLAG src=10.0.0.7 alasan=bruteforce t=1797809388.153
+   10.0.0.7     koneksi ke port 21/22/23 =  287, maks port unik per 20 detik = 42
+   10.0.0.10    koneksi ke port 21/22/23 =   87, maks port unik per 20 detik = 9
+--- bfa_s01 ---
+(tidak ada FLAG)
+   10.0.0.12    koneksi ke port 21/22/23 =  122, maks port unik per 20 detik = 19
+   10.0.0.5     koneksi ke port 21/22/23 =   71, maks port unik per 20 detik = 11
+   10.0.0.7     koneksi ke port 21/22/23 =   40, maks port unik per 20 detik = 8
+--- none_s01 ---
+(tidak ada FLAG)
+   10.0.0.12    koneksi ke port 21/22/23 =  574, maks port unik per 20 detik = 19
+   10.0.0.5     koneksi ke port 21/22/23 =  330, maks port unik per 20 detik = 11
+--- check_runs.py ---
+131 sesi dengan svc.log, laju median = 1.67 permintaan/detik
+   CURIGA: _anomali/redirect_only_bfa_fast_s01      permintaan=  115 laju=0.19/s (12% dari median)
+   CURIGA: _anomali/redirect_only_none_s01          permintaan=  576 laju=0.93/s (56% dari median)
+   CURIGA: full_d100/scan_rand_s06                  permintaan=   60 laju=0.75/s (45% dari median)
+   CURIGA: full_d100_bfa25/bfa_s01                  permintaan=  230 laju=1.03/s (61% dari median)
+
+=== [6] simpan ke git ===
+[main 1e3d57d] Tahap 7/8: BFA_MAX, sebaran RTT, diagnosis selisih waktu, sesi ambang 25
+ 30 files changed, 13886 insertions(+), 1 deletion(-)
+ create mode 100644 analysis/patch_bfa.py
+ create mode 100644 analysis/rtt_dist.py
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s01/hp_events.jsonl
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s01/hydra.txt
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s01/real_ftp.log
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s01/ryu.log
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s01/svc.log
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s02/hp_events.jsonl
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s02/hydra.txt
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s02/real_ftp.log
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s02/ryu.log
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s02/svc.log
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s03/hp_events.jsonl
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s03/hydra.txt
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s03/real_ftp.log
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s03/ryu.log
+ create mode 100644 experiments/full_d100_bfa25/bfa_fast_s03/svc.log
+ create mode 100644 experiments/full_d100_bfa25/bfa_s01/hp_events.jsonl
+ create mode 100644 experiments/full_d100_bfa25/bfa_s01/hydra.txt
+ create mode 100644 experiments/full_d100_bfa25/bfa_s01/real_ftp.log
+ create mode 100644 experiments/full_d100_bfa25/bfa_s01/ryu.log
+ create mode 100644 experiments/full_d100_bfa25/bfa_s01/svc.log
+ create mode 100644 experiments/full_d100_bfa25/none_s01/hp_events.jsonl
+ create mode 100644 experiments/full_d100_bfa25/none_s01/real_ftp.log
+ create mode 100644 experiments/full_d100_bfa25/none_s01/ryu.log
+ create mode 100644 experiments/full_d100_bfa25/none_s01/svc.log
+ create mode 100644 experiments/hasil_tahap8_run1.txt
+ create mode 100644 tahap8b.sh
+To https://github.com/Bearkam/deceive-sdn.git
+   f32b543..1e3d57d  main -> main
+## main...origin/main
+
+=== selesai: จ. 21 ธ.ค. 2569 07:13:40 +07 ===
+Kirim isi file: /home/dhika12345/hasil_tahap8b.txt
