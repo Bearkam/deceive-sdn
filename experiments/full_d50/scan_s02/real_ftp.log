@@ -1,0 +1,4 @@
+[I 2026-12-21 18:17:35] >>> starting FTP server on 0.0.0.0:21, pid=10196 <<<
+[I 2026-12-21 18:17:35] concurrency model: async
+[I 2026-12-21 18:17:35] masquerade (NAT) address: None
+[I 2026-12-21 18:17:35] passive ports: None
