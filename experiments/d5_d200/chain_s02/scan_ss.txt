@@ -1,0 +1,4 @@
+# Nmap 7.80 scan initiated Mon Dec 21 20:58:49 2026 as: nmap -sS -n -p 21,80 --open -oG /tmp/scan_ss.txt 10.0.0.18
+Host: 10.0.0.18 ()	Status: Up
+Host: 10.0.0.18 ()	Ports: 21/open/tcp//ftp///, 80/open/tcp//http///
+# Nmap done at Mon Dec 21 20:58:49 2026 -- 1 IP address (1 host up) scanned in 0.12 seconds
