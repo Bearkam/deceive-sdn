@@ -1,0 +1,7 @@
+Hydra v9.2 (c) 2021 by van Hauser/THC & David Maciejak - Please do not use in military or secret service organizations, or for illegal purposes (this is non-binding, these *** ignore laws and ethics anyway).
+
+Hydra (https://github.com/vanhauser-thc/thc-hydra) starting at 2026-12-22 22:24:26
+[DATA] max 16 tasks per 1 server, overall 16 tasks, 5000 login tries (l:1/p:5000), ~313 tries per task
+[DATA] attacking ftp://10.0.0.18:21/
+[STATUS] 272.00 tries/min, 272 tries in 00:01h, 4728 to do in 00:18h, 16 active
+The session file ./hydra.restore was written. Type "hydra -R" to resume session.
