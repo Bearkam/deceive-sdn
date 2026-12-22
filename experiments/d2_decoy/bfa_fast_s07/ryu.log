@@ -1,0 +1,32 @@
+loading app deceive.py
+loading app ryu.controller.ofp_handler
+instantiating app deceive.py of Deceive
+instantiating app ryu.controller.ofp_handler of OFPHandler
+ARP src=10.0.0.5 tgt=10.0.0.18 t=1797959861.094
+ARP src=10.0.0.9 tgt=10.0.0.18 t=1797959861.117
+ARP src=10.0.0.2 tgt=10.0.0.18 t=1797959861.136
+ARP src=10.0.0.6 tgt=10.0.0.18 t=1797959861.137
+ARP src=10.0.0.12 tgt=10.0.0.18 t=1797959861.149
+ARP src=10.0.0.3 tgt=10.0.0.18 t=1797959861.173
+ARP src=10.0.0.15 tgt=10.0.0.18 t=1797959861.174
+ARP src=10.0.0.14 tgt=10.0.0.5 t=1797959861.175
+ARP src=10.0.0.8 tgt=10.0.0.18 t=1797959861.175
+ARP src=10.0.0.11 tgt=10.0.0.18 t=1797959861.175
+ARP src=10.0.0.16 tgt=10.0.0.18 t=1797959861.176
+ARP src=10.0.0.10 tgt=10.0.0.18 t=1797959861.186
+ARP src=10.0.0.13 tgt=10.0.0.18 t=1797959861.188
+ARP src=10.0.0.5 tgt=10.0.0.14 t=1797959866.441
+ARP src=10.0.0.7 tgt=10.0.0.18 t=1797959881.506
+FLAG src=10.0.0.7 alasan=bruteforce t=1797959891.814
+ARP src=10.0.0.5 tgt=10.0.0.14 t=1797959893.064
+ARP src=10.0.0.14 tgt=10.0.0.5 t=1797959902.791
+ARP src=10.0.0.5 tgt=10.0.0.14 t=1797959922.759
+ARP src=10.0.0.14 tgt=10.0.0.5 t=1797959944.265
+ARP src=10.0.0.5 tgt=10.0.0.14 t=1797959951.431
+ARP src=10.0.0.5 tgt=10.0.0.14 t=1797959981.128
+ARP src=10.0.0.14 tgt=10.0.0.5 t=1797959988.808
+ARP src=10.0.0.5 tgt=10.0.0.14 t=1797960010.312
+ARP src=10.0.0.14 tgt=10.0.0.5 t=1797960034.378
+ARP src=10.0.0.5 tgt=10.0.0.14 t=1797960040.007
+ARP src=10.0.0.5 tgt=10.0.0.14 t=1797960069.191
+ARP src=10.0.0.14 tgt=10.0.0.5 t=1797960078.919
