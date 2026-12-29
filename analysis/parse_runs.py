@@ -232,7 +232,7 @@ def main():
             labs.append(tag[3:]); data.append(v)
     if data:
         fig, ax = plt.subplots(figsize=(4.8, 3.4))
-        ax.boxplot(data, tick_labels=labs); ax.set_ylabel('waktu deteksi (s)'); ax.grid(alpha=.3)
+        ax.boxplot(data, tick_tick_labels=labs); ax.set_ylabel('waktu deteksi (s)'); ax.grid(alpha=.3)
         fig.tight_layout(); fig.savefig(f'{FIG}/fig2_waktu_deteksi.png', dpi=200); plt.close(fig)
     # Gbr 3: sesi ke server asli vs kredensial di honeypot
     tags = [t for t in ('d2_none', 'd2_decoy', 'd2_redirect_only', 'd2_full') if g.get((t, 'chain'))]
