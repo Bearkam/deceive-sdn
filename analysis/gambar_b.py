@@ -43,10 +43,11 @@ for D in (25, 50, 100, 200):
     if not ex:
         continue
     pe = sum(fd) / len(fd) if fd else float('nan')
-    pm, em = simulate(R, D, K, 'random', runs=20000)
-    pf, ef = D / (D + R), K * R / (D + 1)
+    De = min(D, 156)          # alamat decoy berhenti di .255
+    pm, em = simulate(R, De, K, 'random', runs=20000)
+    pf, ef = De / (De + R), K * R / (De + 1)
     c = ci(ex)
-    keff = c[0] * (D + 1) / R
+    keff = c[0] * (De + 1) / R
     print(f'{D:4d} | {pe:8.3f} {pm:6.3f} {pf:6.3f} {abs(pe - pm):5.3f} | {c[0]:6.2f} +- {c[1]:5.2f} (n={c[2]:2d}) {em:6.2f} {ef:6.2f} {abs(c[0] - em):5.2f} | {keff:.2f}')
     rows.append(dict(D=D, n=len(ex), P_emulasi=pe, P_MC=pm, P_rumus=pf, exposed_emulasi=c[0], exposed_CI95=c[1],
                      exposed_MC=em, exposed_rumus=ef, k_efektif=keff))

@@ -4,6 +4,9 @@ import csv, glob, json, math, os, re, statistics, sys, time
 from collections import defaultdict
 from scipy import stats as st
 
+# real_ftp.log memakai waktu lokal mesin eksperimen (UTC+7)
+os.environ['TZ'] = os.environ.get('LOG_TZ', 'Asia/Jakarta')
+time.tzset()
 ROOT = '../experiments'
 FIG = '../paper/fig'
 ATT = {'scan': 1, 'scan_rand': 1, 'chain': 1, 'stealth': 4, 'bfa': 7, 'bfa_fast': 7}
@@ -159,7 +162,7 @@ def main():
                 print(f'   {m:22s} {fmt(c)}')
 
     print('\n=== D2: uji Mann-Whitney vs d2_full (skenario chain dan bfa_fast) ===')
-    for sc in ('chain', 'bfa_fast'):
+    for sc in ('chain', 'bfa', 'bfa_fast'):
         base = [r['sesi_asli_pasca_flag'] for r in g.get(('d2_full', sc), []) if r['sesi_asli_pasca_flag'] is not None]
         base_all = [r['sesi_asli'] for r in g.get(('d2_full', sc), []) if r['sesi_asli'] is not None]
         for tag in ('d2_none', 'd2_decoy', 'd2_redirect_only'):
@@ -219,10 +222,16 @@ def main():
         fig, ax = plt.subplots(figsize=(5.2, 3.6))
         ax.errorbar(Ds, [p[1][0] for p in pts], yerr=[p[1][1] for p in pts], fmt='o-', capsize=3, label='emulasi (rerata, CI95)')
         Dm = [d for d in Ds if d > 0]
-        ax.plot(Dm, [simulate(18, d, 3, 'random', runs=3000)[1] for d in Dm], 's--', label='Monte Carlo (k=3)')
+        ax.plot(Dm, [simulate(18, min(d, 156), 3, 'random', runs=3000)[1] for d in Dm], 's--', label='Monte Carlo (k=3)')
         xs = sorted(set(Dm + [25, 50, 100, 200]))
-        ax.plot(xs, [3 * 18 / (d + 1) for d in xs], ':', label='rumus 3R/(D+1)')
-        ax.set_xlabel('jumlah decoy D'); ax.set_ylabel('host nyata terekspos'); ax.legend(); ax.grid(alpha=.3)
+        ax.plot(xs, [3 * 18 / (min(d, 156) + 1) for d in xs], ':', label='rumus 3R/(D+1)')
+        sq = [(int(k[0][6:]), ci([r['terekspos'] for r in v])) for k, v in g.items()
+              if re.fullmatch(r'full_d\d+', k[0]) and k[1] == 'scan']
+        sq = sorted((d, c) for d, c in sq if c)
+        if sq:
+            ax.errorbar([d for d, _ in sq], [c[0] for _, c in sq], yerr=[c[1] for _, c in sq], fmt='^-', capsize=3,
+                        label='emulasi, berurutan')
+        ax.set_xlabel('jumlah decoy D (D=200: efektif 156)'); ax.set_ylabel('host nyata terekspos'); ax.legend(); ax.grid(alpha=.3)
         fig.tight_layout(); fig.savefig(f'{FIG}/fig1_terekspos_vs_D.png', dpi=200); plt.close(fig)
     # Gbr 2: waktu deteksi per konfigurasi (chain)
     labs, data = [], []
